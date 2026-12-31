@@ -1,0 +1,11 @@
+# Settings for `cargo test-host`: unit tests need std and unwinding panics.
+[build]
+target = "host-tuple"
+# Relative to the project root.
+target-dir = "target/host"
+
+[unstable]
+build-std = ["std", "panic_abort", "test"]
+
+[profile.dev]
+panic = "unwind"

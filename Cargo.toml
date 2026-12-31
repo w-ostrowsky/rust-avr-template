@@ -1,0 +1,62 @@
+[package]
+name = "demo"
+version = "0.1.0"
+authors = ["w-ostrowsky"]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "demo"
+test = false
+bench = false
+
+[features]
+# Select exactly one board. Boards other than the default also need their
+# configuration from `boards/`; see the README.
+default = ["nano"]
+nano = ["atmega", "uart", "atmega-hal/atmega328p", "atmega-hal/enable-extra-adc"]
+mega2560 = ["atmega", "uart", "atmega-hal/atmega2560"]
+trinket = ["attiny", "attiny-hal/attiny85"]
+
+# Chip families, enabled by the boards.
+atmega = ["dep:atmega-hal", "atmega-hal/rt"]
+attiny = ["dep:attiny-hal", "attiny-hal/rt"]
+# The chip has a USART, used as serial port. Enabled by the boards.
+uart = []
+
+# Never execute the SLEEP instruction. Only for simulators that cannot wake up
+# the CPU, such as SimulIDE; it wastes power on real hardware.
+no-sleep = []
+
+# Build the firmware for the hardware tests instead of the application.
+hardware-test = []
+# The same without analog inputs.
+no-analog = ["hardware-test"]
+
+[dependencies]
+ufmt = "0.2.0"
+
+# Only for the firmware itself, so that the library can be tested on the host.
+[target.'cfg(target_arch = "avr")'.dependencies]
+avr-device = "0.8.1"
+
+[target.'cfg(target_arch = "avr")'.dependencies.atmega-hal]
+path = "src/avr-hal/mcu/atmega-hal"
+optional = true
+
+[target.'cfg(target_arch = "avr")'.dependencies.attiny-hal]
+path = "src/avr-hal/mcu/attiny-hal"
+optional = true
+
+# Configure the build for minimal size - AVRs have very little program memory
+[profile.dev]
+panic = "abort"
+lto = true
+opt-level = "z"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+debug = true
+lto = true
+opt-level = "z"

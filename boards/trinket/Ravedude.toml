@@ -1,0 +1,4 @@
+[general]
+board = "trinket"
+# The Trinket has no serial console.
+open-console = false

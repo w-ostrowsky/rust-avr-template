@@ -1,0 +1,24 @@
+[build]
+target = "avr-none"
+
+[target.avr-none]
+# Also creates the HEX file.
+linker = "scripts/link-and-hex.fish"
+rustflags = ["-C", "target-cpu=atmega328p"]
+
+[target.'cfg(target_arch = "avr")']
+runner = "ravedude"
+
+[unstable]
+build-std = ["core"]
+
+# The defaults above are for the Nano. Other boards override them.
+[alias]
+# Unit tests of the portable library, run on the development machine.
+test-host = "test --lib --config .cargo/host-test.toml"
+# The Nano firmware for SimulIDE.
+build-simulide = "build --release --features no-sleep --target-dir target/simulide"
+build-mega2560 = "build --release --no-default-features --features mega2560 --config boards/mega2560/cargo.toml"
+run-mega2560 = "run --release --no-default-features --features mega2560 --config boards/mega2560/cargo.toml"
+build-trinket = "build --release --no-default-features --features trinket --config boards/trinket/cargo.toml"
+run-trinket = "run --release --no-default-features --features trinket --config boards/trinket/cargo.toml"

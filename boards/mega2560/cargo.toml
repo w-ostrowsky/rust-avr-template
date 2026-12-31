@@ -1,0 +1,10 @@
+# Cargo settings that replace the defaults in .cargo/config.toml.
+[build]
+# Relative to `boards/`.
+target-dir = "../target/mega2560"
+
+[target.avr-none]
+rustflags = ["-C", "target-cpu=atmega2560"]
+
+[target.'cfg(target_arch = "avr")']
+runner = "env CARGO_MANIFEST_DIR=boards/mega2560 ravedude"

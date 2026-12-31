@@ -1,0 +1,17 @@
+# Cargo settings that replace the defaults in .cargo/config.toml.
+[build]
+# Relative to `boards/`.
+target-dir = "../target/trinket"
+
+[target.avr-none]
+rustflags = ["-C", "target-cpu=attiny85"]
+
+[target.'cfg(target_arch = "avr")']
+runner = "env CARGO_MANIFEST_DIR=boards/trinket ravedude"
+
+# "z" makes the firmware larger on this chip.
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "s"

@@ -1,0 +1,3 @@
+[core]
+	hooksPath = scripts/git-hooks
+

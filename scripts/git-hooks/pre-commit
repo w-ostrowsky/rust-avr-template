@@ -1,0 +1,4 @@
+#!/bin/sh
+
+HOOK_PATH="$(dirname "$0")"
+python "$HOOK_PATH/remove_trailing_whitespaces.py"
