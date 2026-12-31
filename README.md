@@ -125,11 +125,15 @@ watchdog and sleeping are the same for every application and stay in `main.rs`.
 |---|---|
 | `cargo test-host` | The application and the other modules of the library, on your computer |
 | `tests/hardware/run.fish` | The drivers, the boards and the main loop, for every board, in [simavr], which must be installed |
+| `tests/git-hooks.fish` | The check before every commit, see below |
 
 The hardware tests use their own application and wiring in `tests/hardware/`, so
 they keep working when you change yours. On the Nano they also run without the
 SLEEP instruction and without analog inputs. Test the application with unit tests
 in `src/app/`.
+
+To check for unformatted Rust code and whitespace at the end of lines before every
+commit, run `git config core.hooksPath scripts/git-hooks` once in your clone.
 
 [simavr]: https://github.com/buserror/simavr
 

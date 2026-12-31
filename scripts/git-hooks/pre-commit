@@ -1,4 +1,15 @@
-#!/bin/sh
+#!/usr/bin/env -S fish --no-config
 
-HOOK_PATH="$(dirname "$0")"
-python "$HOOK_PATH/remove_trailing_whitespaces.py"
+# Checks what is about to be committed. It never changes files.
+#
+# Turn it on with: git config core.hooksPath scripts/git-hooks
+
+if not git diff --cached --check
+    echo 'Remove the whitespace shown above, then stage the files again.'
+    exit 1
+end
+
+if not cargo fmt -- --check
+    echo 'Run `cargo fmt`, then stage the files again.'
+    exit 1
+end
