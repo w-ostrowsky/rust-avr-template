@@ -234,7 +234,7 @@ Two checks prevent this:
   "section `.bss' is not within region `data'" or a similar message when the
   static variables are larger.
 - The hardware tests measure the stack: up to 130 bytes on the ATmegas. They use
-  their own application, so avoid recursion and large local arrays in yours.
+  their own application, so avoid recursion and large local arrays.
 
 A build also fails if the program is larger than the flash. `avr-size` shows
 what an ELF file uses: flash is `text` + `data`, static RAM is `data` + `bss`.
@@ -248,7 +248,6 @@ So far the firmware has only run in simulators (simavr and SimulIDE). Check thes
 on a real board, because the simulators cannot:
 
 - power consumption while sleeping and while switched off
-- whether 30 ms of debouncing is enough for the buttons used
 - the brown-out level read from the fuses
 - PWM at full duty and, on the Trinket, the PWM signal itself: the simulator tests
   only check the timer registers for these
